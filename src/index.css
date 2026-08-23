@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --campus-navy: #0A1D37;
+    --academic-red: #B22222;
+    --premium-gold: #C5A059;
+    --surface: #f8f9fa;
+    --border-subtle: #E2E8F0;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f8f9fa;
+    background-image: radial-gradient(#e1e3e4 1px, transparent 1px);
+    background-size: 24px 24px;
+    color: #191c1d;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, .font-headline {
+    font-family: 'Montserrat', sans-serif;
+  }
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(226, 232, 240, 0.85);
+}
+
+.glass-panel-dark {
+  background: rgba(10, 29, 55, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(197, 160, 89, 0.3);
+}
+
+.input-glow:focus {
+  outline: none;
+  border-color: #0A1D37;
+  box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.25);
+}
+
+.shadow-ambient {
+  box-shadow: 0 4px 20px rgba(10, 29, 55, 0.05);
+}
+
+.shadow-ambient-lg {
+  box-shadow: 0 8px 32px rgba(10, 29, 55, 0.09);
+}
+
+.shadow-ambient-gold {
+  box-shadow: 0 4px 20px rgba(197, 160, 89, 0.2);
+}
+
+@keyframes blob {
+  0% { transform: translate(0px, 0px) scale(1); }
+  33% { transform: translate(25px, -35px) scale(1.08); }
+  66% { transform: translate(-15px, 15px) scale(0.95); }
+  100% { transform: translate(0px, 0px) scale(1); }
+}
+
+.animate-blob {
+  animation: blob 8s infinite ease-in-out;
+}
+
+.animation-delay-2000 {
+  animation-delay: 2s;
+}
+
+.animation-delay-4000 {
+  animation-delay: 4s;
+}
