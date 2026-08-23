@@ -16,6 +16,7 @@ import {
   ChevronDown
 } from 'lucide-react';
 import { User, NotificationItem } from '../types';
+import { AdypuLogo } from './AdypuLogo';
 
 interface NavbarProps {
   currentUser: User;
@@ -60,12 +61,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={() => setActiveTab('marketplace')}
           >
             <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white p-1 flex items-center justify-center border border-[#E2E8F0] shadow-ambient overflow-hidden shrink-0">
-              <img 
-                src="/adypu-crest.png" 
-                alt="ADYPU Logo" 
-                className="w-full h-full object-contain"
-                referrerPolicy="no-referrer"
-              />
+              <AdypuLogo className="w-full h-full object-contain" />
             </div>
             <div>
               <span className="font-headline font-bold text-base sm:text-lg text-[#0A1D37] tracking-tight block">

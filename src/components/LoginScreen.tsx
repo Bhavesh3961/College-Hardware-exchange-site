@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Building2, BadgeCheck, Mail, Lock, ArrowRight, ShieldCheck, UserCheck, Sparkles, KeyRound } from 'lucide-react';
 import { User } from '../types';
 import { DEMO_USERS } from '../data/initialData';
+import { AdypuLogo } from './AdypuLogo';
 
 interface LoginScreenProps {
   onLogin: (user: User) => void;
@@ -94,12 +95,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLogin, onOpenRegiste
           {/* Header */}
           <div className="text-center mb-6">
             <div className="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-white shadow-md mb-3 border border-[#E2E8F0] p-2 overflow-hidden">
-              <img 
-                src="/adypu-crest.png" 
-                alt="ADYPU Logo" 
-                className="w-full h-full object-contain"
-                referrerPolicy="no-referrer"
-              />
+              <AdypuLogo className="w-full h-full object-contain" />
             </div>
             <div className="mb-2">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#f3f4f5] text-[#0A1D37] border border-[#E2E8F0]">

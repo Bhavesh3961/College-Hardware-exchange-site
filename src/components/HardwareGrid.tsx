@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 import { HardwareItem, HardwareCategory, ItemStatus } from '../types';
 import { HardwareImage } from './HardwareImage';
+import { AdypuLogo } from './AdypuLogo';
 
 interface HardwareGridProps {
   items: HardwareItem[];
@@ -126,12 +127,9 @@ export const HardwareGrid: React.FC<HardwareGridProps> = ({
         
         {/* Crest watermark / floating crest in banner */}
         <div className="hidden md:flex absolute right-8 top-1/2 -translate-y-1/2 items-center justify-center p-3 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 shadow-2xl">
-          <img 
-            src="/adypu-crest.png" 
-            alt="Ajeenkya DY Patil University Crest" 
-            className="w-28 h-28 object-contain drop-shadow-md"
-            referrerPolicy="no-referrer"
-          />
+          <div className="w-28 h-28 flex items-center justify-center">
+            <AdypuLogo className="w-full h-full object-contain drop-shadow-md" />
+          </div>
         </div>
 
         <div className="relative z-10 max-w-2xl">

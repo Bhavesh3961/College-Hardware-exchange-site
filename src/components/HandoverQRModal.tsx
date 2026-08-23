@@ -14,6 +14,7 @@ import {
   Sparkles
 } from 'lucide-react';
 import { RentalRequest } from '../types';
+import { AdypuLogo } from './AdypuLogo';
 
 interface HandoverQRModalProps {
   rental: RentalRequest | null;
@@ -56,12 +57,7 @@ export const HandoverQRModal: React.FC<HandoverQRModalProps> = ({
           </button>
 
           <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-white p-1 mb-2 border border-white/20 shadow-sm overflow-hidden">
-            <img 
-              src="/adypu-crest.png" 
-              alt="ADYPU Logo" 
-              className="w-full h-full object-contain"
-              referrerPolicy="no-referrer"
-            />
+            <AdypuLogo className="w-full h-full object-contain" />
           </div>
           <h2 className="text-base font-bold font-headline tracking-tight">
             ADYPU Campus Equipment Pass
