@@ -1,6 +1,7 @@
 {
-  "name": "ADYPU Hardware Exchange",
-  "description": "Campus peer-to-peer hardware rental ecosystem for Ajeenkya DY Patil University students and faculty.",
-  "requestFramePermissions": [],
+  "name": "Rent Hardware",
+  "description": "Location-aware peer-to-peer hardware and lab equipment rental network for students, researchers, and makers across cities and universities.",
+  "requestFramePermissions": ["geolocation"],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
+

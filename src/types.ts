@@ -1,9 +1,25 @@
 export type UserRole = 'student' | 'faculty' | 'lab_incharge';
 
+export interface GeoCoordinates {
+  lat: number;
+  lng: number;
+}
+
+export interface UserLocation {
+  lat: number;
+  lng: number;
+  city: string;
+  state: string;
+  label: string;
+  isLiveGps?: boolean;
+}
+
 export interface User {
-  prn: string;
+  prn: string; // PRN or Student/Faculty ID number
   name: string;
   email: string;
+  phone?: string;
+  collegeName?: string; // e.g. "COEP", "MIT-WPU", "IIT Bombay", "Pune University", "Rajasthan Tech University"
   department: string;
   year?: string;
   role: UserRole;
@@ -12,6 +28,10 @@ export interface User {
   completedExchanges: number;
   isVerified: boolean;
   walletDeposit: number;
+  verificationCode?: string;
+  city?: string;
+  coordinates?: GeoCoordinates;
+  createdAt?: string;
 }
 
 export type HardwareCategory = 
@@ -36,8 +56,19 @@ export interface HardwareItem {
   ownerAvatar: string;
   ownerDepartment: string;
   location: string;
+  city: string;
+  state: string;
+  area?: string;
+  coordinates: GeoCoordinates;
+  lenderPhone: string;
+  whatsappNumber?: string;
+  allowBargain?: boolean;
+  minBargainRate?: number;
   dailyRate: number; // INR ₹ (0 = Free Campus Exchange)
   deposit: number; // INR ₹
+  buyPrice?: number; // INR ₹ (Direct outright purchase price)
+  allowBuy?: boolean; // Available for direct purchase/buying
+  minBargainBuyPrice?: number; // Lowest price willing to negotiate for buy
   status: ItemStatus;
   condition: ItemCondition;
   isLabGrade: boolean;
@@ -51,6 +82,7 @@ export interface HardwareItem {
   rating: number;
   returnDate?: string;
   serialNumber?: string;
+  calculatedDistance?: number; // In km (calculated on the fly based on user's location)
 }
 
 export interface CustodyStep {
@@ -66,6 +98,7 @@ export interface RentalRequest {
   itemTitle: string;
   itemImage: string;
   category: HardwareCategory;
+  transactionType?: 'rent' | 'buy'; // 'rent' or 'buy'
   renterPrn: string;
   renterName: string;
   renterEmail: string;

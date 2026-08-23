@@ -13,10 +13,15 @@ import {
   Wallet,
   CheckCircle2,
   SlidersHorizontal,
-  ChevronDown
+  ChevronDown,
+  MapPin,
+  Navigation,
+  Loader2,
+  Check
 } from 'lucide-react';
-import { User, NotificationItem } from '../types';
-import { AdypuLogo } from './AdypuLogo';
+import { User, NotificationItem, UserLocation } from '../types';
+import { RentHardwareLogo } from './RentHardwareLogo';
+import { POPULAR_LOCATIONS } from '../utils/geoUtils';
 
 interface NavbarProps {
   currentUser: User;
@@ -30,6 +35,10 @@ interface NavbarProps {
   notifications: NotificationItem[];
   onMarkNotificationsRead: () => void;
   activeRentalsCount: number;
+  userLocation: UserLocation;
+  onRequestGpsLocation: () => void;
+  onSelectLocation: (loc: UserLocation) => void;
+  isLocating: boolean;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -44,40 +53,127 @@ export const Navbar: React.FC<NavbarProps> = ({
   notifications,
   onMarkNotificationsRead,
   activeRentalsCount,
+  userLocation,
+  onRequestGpsLocation,
+  onSelectLocation,
+  isLocating,
 }) => {
   const [showNotifications, setShowNotifications] = useState(false);
   const [showUserDropdown, setShowUserDropdown] = useState(false);
+  const [showLocationDropdown, setShowLocationDropdown] = useState(false);
 
   const unreadCount = notifications.filter((n) => !n.read).length;
 
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E2E8F0] shadow-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 sm:h-20 gap-4">
+        <div className="flex items-center justify-between h-16 sm:h-20 gap-3">
           
           {/* Brand Logo & Title */}
           <div 
-            className="flex items-center gap-3 cursor-pointer select-none shrink-0"
+            className="flex items-center gap-2.5 cursor-pointer select-none shrink-0"
             onClick={() => setActiveTab('marketplace')}
           >
             <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white p-1 flex items-center justify-center border border-[#E2E8F0] shadow-ambient overflow-hidden shrink-0">
-              <AdypuLogo className="w-full h-full object-contain" />
+              <RentHardwareLogo className="w-full h-full object-contain" />
             </div>
             <div>
-              <span className="font-headline font-bold text-base sm:text-lg text-[#0A1D37] tracking-tight block">
-                ADYPU Hardware Exchange
-              </span>
-              <p className="text-[11px] text-[#44474d] hidden sm:block">
-                Ajeenkya DY Patil University, Pune
+              <div className="flex items-center gap-1.5">
+                <span className="font-headline font-extrabold text-base sm:text-xl text-[#0A1D37] tracking-tight">
+                  Rent <span className="text-[#B22222]">Hardware</span>
+                </span>
+              </div>
+              <p className="text-[11px] text-[#44474d] hidden sm:block truncate max-w-[210px] font-medium">
+                Location-Aware Peer Hardware Exchange
               </p>
             </div>
           </div>
 
-          {/* Right Section: Nav Tabs + Actions + Profile (shifted right) */}
+          {/* Location Access & Selector Pill */}
+          <div className="relative shrink-0">
+            <button
+              id="btn-location-selector"
+              onClick={() => setShowLocationDropdown(!showLocationDropdown)}
+              className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer ${
+                userLocation.isLiveGps
+                  ? 'bg-emerald-50 border-emerald-300 text-emerald-900 hover:bg-emerald-100'
+                  : 'bg-[#f8f9fa] border-[#E2E8F0] text-[#0A1D37] hover:bg-[#edeeef]'
+              }`}
+              title="Change your location to find nearest equipment"
+            >
+              {isLocating ? (
+                <Loader2 className="w-3.5 h-3.5 animate-spin text-[#0A1D37]" />
+              ) : (
+                <MapPin className={`w-3.5 h-3.5 ${userLocation.isLiveGps ? 'text-emerald-600' : 'text-[#B22222]'}`} />
+              )}
+              <span className="max-w-[100px] sm:max-w-[150px] truncate text-left">
+                {userLocation.city || 'Select Location'}
+              </span>
+              <ChevronDown className="w-3 h-3 text-[#75777e] opacity-70" />
+            </button>
+
+            {/* Location Selector Dropdown */}
+            {showLocationDropdown && (
+              <div className="absolute left-0 sm:left-auto sm:right-0 mt-2 w-72 sm:w-80 bg-white rounded-2xl shadow-ambient-lg border border-[#E2E8F0] p-3 z-50 animate-in fade-in zoom-in-95">
+                <div className="flex items-center justify-between pb-2.5 border-b border-[#E2E8F0]">
+                  <div className="flex items-center gap-1.5">
+                    <MapPin className="w-4 h-4 text-[#B22222]" />
+                    <span className="font-headline font-bold text-xs text-[#0A1D37]">Your Rental Location</span>
+                  </div>
+                  <span className="text-[10px] text-[#75777e]">Nearest results first</span>
+                </div>
+
+                {/* GPS Trigger Button */}
+                <button
+                  id="btn-gps-detect-dropdown"
+                  onClick={() => {
+                    setShowLocationDropdown(false);
+                    onRequestGpsLocation();
+                  }}
+                  className="w-full my-2.5 flex items-center justify-center gap-2 p-2.5 bg-[#0A1D37] hover:bg-[#B22222] text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
+                >
+                  <Navigation className="w-3.5 h-3.5 text-[#C5A059]" />
+                  <span>Use Live Device GPS Location</span>
+                </button>
+
+                <p className="text-[10px] uppercase font-bold tracking-wider text-[#75777e] px-1 mb-1">
+                  Or Pick Your City / Hub:
+                </p>
+
+                <div className="space-y-1 max-h-56 overflow-y-auto pr-1">
+                  {POPULAR_LOCATIONS.map((loc, i) => {
+                    const isCurrent = userLocation.label === loc.label || (!userLocation.isLiveGps && userLocation.city === loc.city && userLocation.label.includes(loc.city));
+                    return (
+                      <button
+                        key={i}
+                        onClick={() => {
+                          onSelectLocation(loc);
+                          setShowLocationDropdown(false);
+                        }}
+                        className={`w-full text-left px-3 py-2 rounded-lg text-xs flex items-center justify-between transition-colors cursor-pointer ${
+                          isCurrent
+                            ? 'bg-[#0A1D37]/10 font-bold text-[#0A1D37]'
+                            : 'text-[#44474d] hover:bg-[#f8f9fa]'
+                        }`}
+                      >
+                        <div className="flex items-center gap-2 truncate">
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#C5A059]" />
+                          <span className="truncate">{loc.label}</span>
+                        </div>
+                        {isCurrent && <Check className="w-3.5 h-3.5 text-[#0A1D37] shrink-0" />}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Right Section: Nav Tabs + Actions + Profile */}
           <div className="flex items-center gap-2 sm:gap-3 ml-auto">
             
             {/* Search Bar */}
-            <div className="hidden 2xl:flex w-52 mr-1">
+            <div className="hidden xl:flex w-48 mr-1">
               <div className="relative w-full">
                 <div className="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none">
                   <Search className="w-3.5 h-3.5 text-[#75777e]" />
@@ -176,7 +272,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               {showNotifications && (
                 <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-2xl shadow-ambient-lg border border-[#E2E8F0] p-4 z-50 animate-in fade-in zoom-in-95">
                   <div className="flex items-center justify-between pb-3 border-b border-[#E2E8F0]">
-                    <h3 className="font-headline font-bold text-sm text-[#0A1D37]">Campus Notifications</h3>
+                    <h3 className="font-headline font-bold text-sm text-[#0A1D37]">Rental &amp; Campus Notifications</h3>
                     <span className="text-[11px] text-[#75777e]">{notifications.length} alerts</span>
                   </div>
                   <div className="divide-y divide-[#E2E8F0] max-h-72 overflow-y-auto mt-2">
@@ -271,7 +367,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                         className="w-full flex items-center gap-2 px-3 py-2 text-xs font-semibold text-[#B22222] hover:bg-red-50 rounded-lg transition-colors text-left cursor-pointer"
                       >
                         <LogOut className="w-4 h-4" />
-                        <span>Sign Out / Switch PRN</span>
+                        <span>Sign Out / Switch User</span>
                       </button>
                     </div>
                   </div>

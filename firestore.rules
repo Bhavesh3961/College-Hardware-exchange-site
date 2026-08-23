@@ -1,0 +1,29 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Users collection: All authenticated and registered campus users
+    match /users/{email} {
+      allow read, write: if true;
+    }
+
+    // Hardware items collection: Public campus catalog
+    match /hardware_items/{itemId} {
+      allow read, write: if true;
+    }
+
+    // Rental requests collection: Peer-to-peer custody & orders
+    match /rental_requests/{rentalId} {
+      allow read, write: if true;
+    }
+
+    // Community requests collection: Wanted board
+    match /community_requests/{requestId} {
+      allow read, write: if true;
+    }
+
+    // Notifications
+    match /notifications/{notifId} {
+      allow read, write: if true;
+    }
+  }
+}

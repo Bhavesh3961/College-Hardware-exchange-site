@@ -1,69 +1,41 @@
-# 🔬 ADYPU Hardware Exchange (P2P Campus Network)
+# ⚡ Hardware Rent Site (Multi-Campus Peer-to-Peer Network)
 
-> **Peer-to-Peer Engineering Gear & Lab Equipment Rental Platform for Ajeenkya DY Patil University, Pune.**
-
----
-
-## 🌐 Live Demo
-Visit the live deployed site: **[https://your-deployment-name.vercel.app](https://your-deployment-name.vercel.app)** *(Replace with your actual Vercel link)*
+> **Universal Peer-to-Peer Hardware, Sensor & Lab Equipment Rental Platform for Students & Makers across All Colleges.**
 
 ---
 
-## 🔑 Demo Login Credentials
+## 🌐 Live Application
+* **Production Deployment:** [https://your-deployment-name.vercel.app](https://your-deployment-name.vercel.app)
+* **Platform Name:** Hardware Rent Site
 
-Anyone viewing the project can immediately log in using these pre-seeded campus credentials (or click **"Quick Demo Login"** on the screen):
+---
 
-| Role / Profile | PRN / Email | Password | Pre-loaded Balance |
+## 🌟 Key Features for Public Campus Usage
+* **Universal Student Access:** Anyone from any college or university (ADYPU, COEP, MIT-WPU, PICT, IIT Bombay, BITS, VIT, or custom campus email) can sign in and participate.
+* **Live Cloud Database (Firestore):** Stores student emails, college IDs, hardware listings, rental orders, custody timelines, escrow balances, and security verification codes in real-time.
+* **Email Verification & Escrow Balance:** Users are verified upon signup and credited with an instant ₹2,500 campus escrow deposit to immediately borrow development boards and sensors.
+* **Real-time Synchronization:** Hardware items, rental handovers, and community wanted boards sync across all users simultaneously.
+
+---
+
+## 🔑 Instant Demo Profiles (Pre-Seeded)
+
+| Profile / Role | Email | College | Escrow Balance |
 | :--- | :--- | :--- | :--- |
-| **Robotics Student (Default)** | `2021001234@adypu.edu.in` | `adypu2024` | ₹2,450 |
-| **IoT & Embedded Lab Lead** | `2022004589@adypu.edu.in` | `adypu2024` | ₹3,800 |
-| **FabLab & Mechanical Lead** | `2020008891@adypu.edu.in` | `adypu2024` | ₹5,200 |
+| **Aarav Sharma (Student)** | `aarav.sharma@adypu.edu.in` | ADYPU Pune | ₹3,000 |
+| **Dr. Rajesh Kulkarni (Lab Head)** | `rajesh.kulkarni@adypu.edu.in` | Central FabLab | ₹15,000 |
+| **Priya Verma (Student)** | `priya.verma@coep.ac.in` | COEP Pune | ₹2,200 |
 
-> *Tip: You can also enter any name with a 10-digit PRN or university email to auto-register a new profile.*
-
----
-
-## 🚀 How to Run Locally from GitHub
-
-If someone wants to clone and run this repository on their computer:
-
-### Prerequisites
-* **Node.js** (v18 or higher)
-* **npm** or **bun** / **yarn**
-
-### Steps
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/<YOUR_USERNAME>/<YOUR_REPOSITORY_NAME>.git
-   cd <YOUR_REPOSITORY_NAME>
-   ```
-
-2. **Install dependencies:**
-   ```bash
-   npm install
-   ```
-
-3. **Start the local development server:**
-   ```bash
-   npm run dev
-   ```
-
-4. **Open in browser:**
-   Open `http://localhost:3000` (or the port indicated in your terminal).
+*You can also type your own student email or click "Register Full Campus Profile" to create a new profile stored in the live database.*
 
 ---
 
-## 📦 How to Build for Production
+## 💻 Running Locally
 
 ```bash
-npm run build
-npm run preview
+git clone <YOUR_REPO_URL>
+cd <YOUR_REPO_NAME>
+npm install
+npm run dev
 ```
-
----
-
-## 🛠️ Tech Stack
-* **Frontend**: React 18, TypeScript, Vite
-* **Styling**: Tailwind CSS (Sophisticated ADYPU University Crimson & Navy Theme)
-* **Icons**: Lucide React
-* **State Management**: Reactive in-memory state with pre-populated university catalog & persistent custody tracking
+Open `http://localhost:3000` in your browser.
